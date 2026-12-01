@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Joey's TouchTunes Hits</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a sports network treating one man's jukebox habit as a hall-of-fame career.
+   IDEA: a player stats page: player card, scoreboard, game log with play-by-play, career splits.
+   PICTURE: royal-blue hero with a dog-tag player card and a stadium scoreboard of career totals.
+   COLOUR and TYPE: royal blue team colour, white panels, tennis-ball yellow accent; Anton numbers, Barlow Condensed tables.
+   LAYOUT: sticky team bar, hero, then Game log / Stats views by hash. */
+:root{color-scheme:light dark;--bg:light-dark(#eef1f8,#0a1230);--panel:light-dark(#fff,#121d46);--ink:light-dark(#0d1530,#eef2ff);--muted:light-dark(#566083,#a9b4d6);--line:light-dark(#dde3f0,#25336a);--blue:#1d4ed8;--deep:#0a1438;--ball:#d4ef36;--ballInk:#1a2200}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.05;text-wrap:balance}
+.cond{font-family:"Barlow Condensed",Barlow,sans-serif}
+.num{font-family:Anton,Impact,sans-serif;font-weight:400;letter-spacing:.01em}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+a{color:inherit}
+
+/* team bar */
+header{position:sticky;top:0;z-index:5;background:var(--deep);color:#fff;border-bottom:4px solid var(--ball)}
+header .wrap{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:10px max(5vw,16px)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto;font:700 22px/1 "Barlow Condensed",sans-serif}
+nav{display:flex;gap:4px}
+nav a{min-height:44px;display:inline-flex;align-items:center;padding:0 14px;text-decoration:none;font:600 17px "Barlow Condensed",sans-serif;border-bottom:3px solid transparent}
+nav a[aria-current=page]{border-color:var(--ball);color:var(--ball)}
+button,input,select{font:inherit;font-size:16px;min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:8px 12px}
+button{cursor:pointer;font-weight:700}
+.logout{background:transparent;color:#fff;border-color:#3a4a85;font-family:"Barlow Condensed",sans-serif;font-size:16px}
+.by{color:var(--muted)}
+.cta{background:var(--ball);color:var(--ballInk);border-color:var(--ball);font-family:"Barlow Condensed",sans-serif;font-size:17px}
+:focus-visible{outline:3px solid var(--ball);outline-offset:2px}
+
+/* hero */
+.hero{background:var(--blue);color:#fff;position:relative;overflow:hidden}
+.hero .paws{position:absolute;inset:0;opacity:.09;pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:stretch}
+.card{background:linear-gradient(160deg,#fff,#e8edfb);color:var(--deep);border-radius:18px;padding:18px;box-shadow:0 18px 40px -20px #000a;display:grid;gap:12px;align-content:start}
+.mug{aspect-ratio:1/1;border-radius:12px;background:radial-gradient(ellipse 70% 60% at 50% 38%,#4f7cf5,#1d4ed8 55%,#13348f);display:grid;place-items:center;position:relative;overflow:hidden;padding:3% 0 0}
+.mug svg{display:block}
+.tag{justify-self:start;background:linear-gradient(180deg,#f4f6fa,#c9d0de);border:1px solid #aab3c6;border-radius:12px 28px 28px 12px;padding:6px 26px 6px 14px;font:700 16px "Barlow Condensed",sans-serif;position:relative;color:#1d2540}
+.tag::after{content:"";position:absolute;right:10px;top:50%;width:9px;height:9px;margin-top:-4.5px;border-radius:50%;background:var(--bg);border:1px solid #99a3b8}
+.card h1{font:400 clamp(30px,4vw,40px)/1 Anton,sans-serif;text-transform:none}
+.bio{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 14px;font-size:15px;margin:0}
+.bio dt{color:#566083;font-weight:600}.bio dd{margin:0;font-weight:600}
+.board{background:var(--deep);border-radius:18px;padding:clamp(16px,2.5vw,26px);display:grid;gap:16px;align-content:space-between;box-shadow:inset 0 0 0 2px #2a3a78,0 18px 40px -20px #000a}
+.board h2{font:600 18px "Barlow Condensed",sans-serif;color:#b9c6ef;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.live{color:var(--ball)}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.tile{background:#0f1d4f;border-radius:12px;padding:12px;text-align:center;border:1px solid #22337a}
+.tile b{display:block;font:400 clamp(34px,5vw,56px)/1 Anton,sans-serif;color:var(--ball);white-space:nowrap}
+.tile span{font:600 15px "Barlow Condensed",sans-serif;color:#cfd8f6}
+.meter{display:grid;gap:6px}
+.meter .bar{height:16px;border-radius:99px;background:#22337a;overflow:hidden;display:flex}
+.meter .bar i{background:var(--ball)}
+.meter .bar s{background:#6c86d9}
+.meter .key{display:flex;justify-content:space-between;font:600 15px "Barlow Condensed",sans-serif;color:#cfd8f6;gap:10px;flex-wrap:wrap}
+.ticker{background:var(--ball);color:var(--ballInk);border-radius:10px;padding:10px 14px;font:700 17px "Barlow Condensed",sans-serif}
+
+/* sections */
+.head{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.head h2{font:400 clamp(30px,4vw,44px)/1 Anton,sans-serif}
+.head p{margin:4px 0 0;color:var(--muted)}
+.tools{display:flex;gap:8px;flex-wrap:wrap}
+.tools input{flex:1 1 200px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+
+/* game log */
+table{width:100%;border-collapse:collapse;font-family:"Barlow Condensed",sans-serif;font-size:17px}
+th{font-weight:700;text-align:left;color:var(--muted);background:light-dark(#f5f7fc,#0f1a40);padding:10px 12px;border-bottom:2px solid var(--line);white-space:nowrap}
+td{padding:12px;border-bottom:1px solid var(--line);vertical-align:top}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
+tr.game{cursor:pointer}
+tr.game td:first-child{white-space:nowrap}
+tr.game:hover td{background:light-dark(#f7f9ff,#16245a)}
+.dogs{font-weight:700;color:var(--blue)}
+:root[data-theme=dark] .dogs,.panel .dogs{color:light-dark(var(--blue),var(--ball))}
+.perfect{display:inline-block;background:var(--ball);color:var(--ballInk);border-radius:99px;padding:0 8px;font-size:14px;font-weight:700;margin-left:6px}
+.pbp td{background:light-dark(#fafbff,#0e1840);padding:4px 12px 14px}
+.pbp ol{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.pbp li{display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px 0;border-top:1px dashed var(--line);font-family:Barlow,sans-serif;font-size:16px}
+.pbp li:first-child{border-top:0}
+.pbp .t{font:700 16px "Barlow Condensed",sans-serif;color:var(--muted);white-space:nowrap}
+.pbp b{font-weight:700}
+.route{display:block}.of{display:none;color:var(--muted);font-weight:600}.arr{color:var(--muted)}
+.crawl{display:inline-block;white-space:nowrap;margin-top:4px;font-size:14px;font-weight:700;color:var(--blue);background:light-dark(#e3eaff,#1c2c6a);border-radius:99px;padding:1px 9px}
+:root[data-theme=dark] .crawl{color:var(--ball)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .crawl{color:var(--ball)}}
+.pbp li.stop{display:flex;align-items:center;gap:8px;grid-template-columns:none;font:700 17px "Barlow Condensed",sans-serif;color:var(--blue);border-top:0;padding:12px 0 2px}
+.pbp li.stop svg{width:16px;height:16px}
+:root[data-theme=dark] .pbp li.stop{color:var(--ball)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .pbp li.stop{color:var(--ball)}}
+.pbp li.stop+li{border-top:0}
+.edit{min-height:34px;padding:2px 10px;font-size:14px}
+.chev{display:inline-block;transition:transform .2s;color:var(--muted)}
+tr.open .chev{transform:rotate(90deg)}
+.more{display:flex;justify-content:center;padding:14px}
+.empty{padding:36px;text-align:center;color:var(--muted)}
+
+/* stats */
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+.box h3{font:700 22px "Barlow Condensed",sans-serif}
+.box p.sub{margin:2px 0 14px;color:var(--muted);font-size:15px}
+.wide{grid-column:1/-1}
+.hist{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:6px;align-items:end;height:220px;padding-top:22px}
+.col{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;height:100%}
+.col i{width:100%;background:#9fb3ee;border-radius:6px 6px 2px 2px;min-height:2px;display:block}
+.col.top i{background:var(--blue)}
+.col s{text-decoration:none;font:700 14px "Barlow Condensed",sans-serif}
+.col em{font:600 14px "Barlow Condensed",sans-serif;font-style:normal;color:var(--muted);white-space:nowrap}
+.records{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media(max-width:1000px){.records{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.rec{border:1px solid var(--line);border-radius:12px;padding:14px;position:relative;overflow:hidden}
+.rec b{display:block;font:400 34px/1.05 Anton,sans-serif;color:var(--blue)}
+:root[data-theme=dark] .rec b{color:var(--ball)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .rec b{color:var(--ball)}}
+.rec span{font-weight:600}
+.rec small{display:block;color:var(--muted);font-size:14px;margin-top:2px}
+.rec svg{position:absolute;right:-8px;bottom:-10px;width:64px;height:64px;opacity:.08}
+.lb td:first-child{width:38px;color:var(--muted);font-weight:700}
+.lb tr:first-child td{font-weight:700}
+.split{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:6px}
+.split i{display:block;height:100%;background:var(--blue)}
+
+/* dialog */
+.sheet{position:fixed;inset:0;background:#0009;display:none;place-items:center;z-index:9;padding:16px}
+.sheet.on{display:grid}
+.sheet form{max-height:100%;overflow:auto;background:var(--panel);border-radius:16px;padding:22px;width:min(460px,100%);display:grid;gap:12px;border-top:6px solid var(--ball)}
+.sheet h2{font:400 28px Anton,sans-serif}
+.sheet label{display:grid;gap:4px;font-weight:600;font-size:15px}
+.pinBox{background:var(--panel);border-radius:18px;padding:22px;width:min(340px,100%);display:grid;gap:14px;border-top:6px solid var(--ball);text-align:center}
+.pinBox h2{font:400 28px Anton,sans-serif}
+.pinBox .err{margin:-4px 0 0}
+.dots{display:flex;justify-content:center;gap:16px;min-height:20px}
+.dots i{width:16px;height:16px;border-radius:50%;border:2px solid var(--blue)}
+.dots i.on{background:var(--blue)}
+:root[data-theme=dark] .dots i{border-color:var(--ball)}:root[data-theme=dark] .dots i.on{background:var(--ball)}
+.pinBox.shake{animation:shake .35s}
+@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.pad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.pad button{min-height:54px;font:400 26px/1 Anton,Impact,sans-serif;border-radius:12px;background:light-dark(#f2f5fc,#0f1a40)}
+.pad button:active{background:var(--line)}
+.pad button[data-k=back]{font:600 22px Barlow,sans-serif}
+.pad .cancel{font:600 17px "Barlow Condensed",sans-serif;background:transparent}
+.btns{display:flex;gap:10px;justify-content:flex-end}
+.note{font-size:14px;color:var(--muted);margin:0}
+.err{color:#d43d2f}
+footer{color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+[hidden]{display:none!important}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.card{grid-template-columns:150px minmax(0,1fr);align-items:center}.mug{grid-row:span 3;aspect-ratio:1}}
+@media(max-width:760px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.grid{grid-template-columns:minmax(0,1fr)}.records{grid-template-columns:minmax(0,1fr)}.hide-s{display:none}}
+@media(max-width:520px){header .wrap{gap:8px}nav a{padding:0 9px}.logout,.cta{padding:8px 10px}.hide-xs{display:none}.of{display:inline}.crawl{font-size:12px}.perfect{display:block;margin:4px 0 0;width:max-content;margin-left:auto}.card{grid-template-columns:minmax(0,1fr)}.mug{grid-row:auto;aspect-ratio:5/4}.pbp li{grid-template-columns:62px minmax(0,1fr)}.pbp li .edit{grid-column:2;justify-self:start}table{font-size:16px}td,th{padding:10px 8px}.hist{gap:3px}.col em{font-size:12px}}
+@media(prefers-reduced-motion:no-preference){.tile b{animation:up .7s cubic-bezier(.2,.8,.2,1) both}@keyframes up{from{transform:translateY(12px);opacity:0}}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="paw" viewBox="0 0 64 64"><ellipse cx="32" cy="42" rx="14" ry="12"/><ellipse cx="14" cy="26" rx="6" ry="8"/><ellipse cx="25" cy="15" rx="6" ry="8"/><ellipse cx="39" cy="15" rx="6" ry="8"/><ellipse cx="50" cy="26" rx="6" ry="8"/></symbol>
+  <symbol id="dog" viewBox="0 0 240 240">
+  <!-- ground shadow -->
+  <ellipse cx="112" cy="227" rx="62" ry="7" fill="#000" opacity=".28"/>
+  <g stroke="#24130a" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round">
+  <!-- tail -->
+  <path d="M70 182 C48 180 36 162 42 142 C44 136 50 136 50 142 C48 158 58 170 72 172Z" fill="#b0632f"/>
+  <!-- legs -->
+  <path d="M80 190 L78 214 L98 214 L99 190Z" fill="#b0632f"/>
+  <path d="M114 190 L116 214 L136 214 L134 190Z" fill="#b0632f"/>
+  <path d="M90 190 L89 214 L98 214 L99 190Z" fill="#8f4c22" stroke="none"/>
+  <path d="M125 190 L126 214 L136 214 L134 190Z" fill="#8f4c22" stroke="none"/>
+  <!-- sneakers -->
+  <path d="M70 216 C70 208 98 206 100 212 L101 222 L68 222 C67 220 68 218 70 216Z" fill="#0a1438"/>
+  <path d="M113 212 C116 206 144 208 145 216 C147 218 147 220 146 222 L113 222Z" fill="#0a1438"/>
+  <path d="M69 219 H101 M113 219 H146" stroke="#d4ef36" stroke-width="2.4"/>
+  <!-- shorts -->
+  <path d="M72 176 L144 176 L142 198 L112 198 L108 188 L104 198 L74 198Z" fill="#1d4ed8"/>
+  <path d="M76 190 L104 190 M112 190 L140 190" stroke="#d4ef36" stroke-width="2.4"/>
+  <!-- waving arm (behind body) -->
+  <path d="M78 136 C62 132 50 120 44 104" fill="none" stroke-width="18"/>
+  <path d="M78 136 C62 132 50 120 44 104" fill="none" stroke="#b0632f" stroke-width="11.5"/>
+  <circle cx="43" cy="95" r="13" fill="#b0632f"/>
+  <ellipse cx="43" cy="99" rx="5.5" ry="4.3" fill="#5a2c12" stroke="none"/>
+  <circle cx="35.5" cy="90" r="2.6" fill="#5a2c12" stroke="none"/><circle cx="43" cy="87" r="2.6" fill="#5a2c12" stroke="none"/><circle cx="50.5" cy="90" r="2.6" fill="#5a2c12" stroke="none"/>
+  <path d="M22 84 C18 90 18 98 22 104 M14 80 C8 90 8 100 14 108" fill="none" stroke="#fff" stroke-width="2.6" opacity=".7"/>
+  <!-- jersey -->
+  <path d="M66 128 Q108 112 150 128 L148 182 Q108 190 68 182Z" fill="#d4ef36"/>
+  <path d="M70 182 L68 132" stroke="none" fill="none"/>
+  <path d="M68 136 Q70 160 69 181 L76 182 Q78 158 75 133Z" fill="#b9d42a" stroke="none"/>
+  <path d="M92 119 L108 136 L124 119" fill="#1d4ed8"/>
+  <text x="110" y="173" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="30" fill="#0a1438" stroke="#1d4ed8" stroke-width="1.2" paint-order="stroke">01</text>
+  <!-- beer arm -->
+  <path d="M140 136 C162 128 178 108 184 88" fill="none" stroke-width="18"/>
+  <path d="M140 136 C162 128 178 108 184 88" fill="none" stroke="#b0632f" stroke-width="11.5"/>
+  <!-- mug handle -->
+  <path d="M206 44 h8 a12 12 0 0 1 0 24 h-8" fill="none" stroke-width="10"/>
+  <path d="M206 44 h8 a12 12 0 0 1 0 24 h-8" fill="none" stroke="#dfeaf2" stroke-width="4.5"/>
+  <!-- mug glass -->
+  <path d="M174 30 H208 L206 80 C206 84 204 86 200 86 H182 C178 86 176 84 176 80Z" fill="#dfeaf2"/>
+  <path d="M179 42 H203 L202 76 C202 78 201 79 199 79 H183 C181 79 180 78 180 76Z" fill="#f2a71c" stroke="none"/>
+  <path d="M179 42 H203 L202.6 54 H179.4Z" fill="#f8c043" stroke="none"/>
+  <path d="M184 48 V74" stroke="#fff" stroke-width="3" opacity=".75"/>
+  <circle cx="195" cy="66" r="1.8" fill="#fff3c4" stroke="none"/><circle cx="191" cy="58" r="1.3" fill="#fff3c4" stroke="none"/><circle cx="198" cy="72" r="1.2" fill="#fff3c4" stroke="none"/>
+  <!-- foam -->
+  <path d="M170 36 C166 24 180 16 186 24 C188 14 204 12 206 22 C214 16 224 26 216 34 C220 40 214 46 208 42 L208 50 C204 54 200 50 200 46 C196 46 192 44 190 42 C184 46 176 46 174 42 C170 42 168 40 170 36Z" fill="#fff"/>
+  <!-- paw on mug -->
+  <path d="M174 74 C170 66 176 60 184 62 C192 62 196 70 192 78 C188 86 176 84 174 74Z" fill="#b0632f"/>
+  <path d="M182 64 C184 68 184 72 182 76 M188 64 C190 68 190 72 188 76" fill="none" stroke-width="2.2"/>
+  <!-- back ear -->
+  <path d="M128 42 C148 28 168 46 160 74 C152 64 142 58 126 56Z" fill="#5a2c12"/>
+  <!-- head -->
+  <path d="M64 80 C62 48 86 32 108 34 C132 36 146 54 144 76 C144 100 128 118 104 118 C80 118 66 104 64 80Z" fill="#b0632f"/>
+  <path d="M70 96 C78 112 96 118 110 116 C96 114 80 106 74 92Z" fill="#8f4c22" stroke="none"/>
+  <!-- snout -->
+  <path d="M110 82 C116 68 154 66 166 78 C174 88 164 102 144 104 C126 106 108 98 110 82Z" fill="#f4dcb6"/>
+  <path d="M116 94 C128 104 150 104 162 96 C156 102 146 106 138 106 C128 106 120 100 116 94Z" fill="#e2c294" stroke="none"/>
+  <path d="M156 76 C156 70 170 70 170 77 C170 83 158 84 156 76Z" fill="#1b0f08"/>
+  <ellipse cx="161" cy="74" rx="3.2" ry="1.9" fill="#fff" stroke="none"/>
+  <!-- mouth -->
+  <path d="M122 98 C130 120 154 120 160 98 C146 104 134 104 122 98Z" fill="#5a1414"/>
+  <path d="M132 106 C133 119 151 119 151 106 C144 110 138 110 132 106Z" fill="#ff7b8a"/>
+  <path d="M141.5 108 V115" stroke="#e05566" stroke-width="2"/>
+  <!-- cheek -->
+  <ellipse cx="96" cy="92" rx="8" ry="5" fill="#ff8f8f" opacity=".45" stroke="none"/>
+  <!-- eyes -->
+  <ellipse cx="101" cy="66" rx="11.5" ry="13.5" fill="#fff"/>
+  <ellipse cx="125" cy="62" rx="10.5" ry="12.5" fill="#fff"/>
+  <circle cx="105" cy="68" r="5.6" fill="#1b0f08" stroke="none"/>
+  <circle cx="128" cy="64" r="5.2" fill="#1b0f08" stroke="none"/>
+  <circle cx="107" cy="66" r="1.8" fill="#fff" stroke="none"/>
+  <circle cx="130" cy="62" r="1.7" fill="#fff" stroke="none"/>
+  <!-- front ear -->
+  <path d="M78 46 C52 40 42 88 54 112 C62 128 82 116 84 96 C86 78 86 62 78 46Z" fill="#5a2c12"/>
+  <path d="M60 70 C56 86 58 102 62 110" fill="none" stroke="#7a3f1c" stroke-width="2.5"/>
+  <!-- cap -->
+  <path d="M70 48 C70 18 130 10 140 42 C120 36 92 38 70 48Z" fill="#1d4ed8"/>
+  <path d="M104 18 C100 28 99 36 100 40" fill="none" stroke="#163da8" stroke-width="2.2"/>
+  <path d="M132 40 C148 33 164 35 168 46 C154 49 142 48 134 48Z" fill="#d4ef36"/>
+  <path d="M136 47 C146 47 156 47 167 46 C156 50 144 50 136 49Z" fill="#9db51f" stroke="none"/>
+  <circle cx="104" cy="17" r="4" fill="#d4ef36"/>
+  <path d="M86 26 C88 24 92 23 95 24 M90 24 V36 C90 40 84 40 83 36" fill="none" stroke="#d4ef36" stroke-width="3.2"/>
+  </g>
+</symbol>
+  <symbol id="crest" viewBox="0 0 64 64">
+  <circle cx="32" cy="32" r="30" fill="#1d4ed8" stroke="#d4ef36" stroke-width="3"/>
+  <g stroke="#24130a" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+    <!-- ears -->
+    <path d="M19 25 C10 26 9 42 15 49 C19 52 24 46 24 37Z" fill="#5a2c12"/>
+    <path d="M45 25 C54 26 55 42 49 49 C45 52 40 46 40 37Z" fill="#5a2c12"/>
+    <!-- head -->
+    <ellipse cx="32" cy="35" rx="14" ry="13.5" fill="#b0632f"/>
+    <!-- muzzle -->
+    <ellipse cx="32" cy="42" rx="8.5" ry="6.4" fill="#f4dcb6"/>
+    <path d="M27 44.5 Q32 50 37 44.5Z" fill="#5a1414"/>
+    <path d="M30 46.2 Q32 50 34 46.2Z" fill="#ff7b8a" stroke="none"/>
+    <ellipse cx="32" cy="39.5" rx="3.4" ry="2.5" fill="#1b0f08"/>
+    <!-- eyes -->
+    <ellipse cx="26.5" cy="33" rx="3.4" ry="3.9" fill="#fff"/>
+    <ellipse cx="37.5" cy="33" rx="3.4" ry="3.9" fill="#fff"/>
+    <circle cx="27.3" cy="33.8" r="1.7" fill="#1b0f08" stroke="none"/>
+    <circle cx="38.3" cy="33.8" r="1.7" fill="#1b0f08" stroke="none"/>
+    <circle cx="28" cy="33" r=".7" fill="#fff" stroke="none"/><circle cx="39" cy="33" r=".7" fill="#fff" stroke="none"/>
+    <!-- cap -->
+    <path d="M18.8 25 C18.4 11 45.6 11 45.2 25Z" fill="#0a1438"/>
+    <path d="M16.5 25 H47.5 C46.5 28 17.5 28 16.5 25Z" fill="#d4ef36"/>
+    <path d="M30.5 16 H34.5 M33 16 V20.5 C33 22.5 30 22.5 29.8 20.7" fill="none" stroke="#d4ef36" stroke-width="1.6"/>
+    <!-- mug -->
+    <path d="M52 40 h2.5 a3.5 3.5 0 0 1 0 7 h-2.5" fill="none" stroke-width="3.6"/>
+    <path d="M52 40 h2.5 a3.5 3.5 0 0 1 0 7 h-2.5" fill="none" stroke="#dfeaf2" stroke-width="1.4"/>
+    <rect x="43" y="37" width="10" height="14" rx="1.6" fill="#f2a71c"/>
+    <path d="M42 38 C41 34 45 32 47 34 C48 31 53 31 53.5 34.5 C56 35 55.5 39 53 39 H43 C42 39 41.8 38.6 42 38Z" fill="#fff"/>
+  </g>
+</symbol>
+</svg>
+
+<header><div class="wrap">
+  <a class="brand" href="#log"><svg width="42" height="42" aria-hidden="true"><use href="#crest"/></svg>Joey's TouchTunes Hits</a>
+  <nav><a href="#log" id="nav-log">Game log</a><a href="#stats" id="nav-stats">Stats</a></nav>
+  <button class="cta" id="loginBtn" type="button">Log in</button>
+  <button class="cta" id="addBtn" type="button" hidden>+ Log<span class="hide-xs"> a play</span></button>
+  <button class="logout" id="logoutBtn" type="button" hidden>Log out</button>
+</div></header>
+
+<section class="band hero">
+  <svg class="paws" aria-hidden="true"><defs><pattern id="pp" width="120" height="120" patternUnits="userSpaceOnUse" patternTransform="rotate(-18)"><use href="#paw" x="10" y="10" width="34" height="34" fill="#fff"/><use href="#paw" x="70" y="66" width="34" height="34" fill="#fff"/></pattern></defs><rect width="100%" height="100%" fill="url(#pp)"/></svg>
+  <div class="wrap">
+    <div class="card">
+      <div class="mug"><svg width="100%" height="100%" aria-hidden="true"><use href="#dog"/></svg></div>
+      <span class="tag">iletthedogsout01</span>
+      <h1>Joey</h1>
+      <dl class="bio">
+        <dt>Position</dt><dd>Closer, jukebox</dd>
+        <dt>Signature</dt><dd>Who Let the Dogs Out</dd>
+        <dt>Home field</dt><dd id="home">–</dd>
+        <dt>Career start</dt><dd>11/25/2026</dd>
+      </dl>
+    </div>
+    <div class="board">
+      <h2><span>Career totals</span><span class="live" id="mode">Live</span></h2>
+      <div class="tiles" id="tiles"></div>
+      <div class="meter" id="meter"></div>
+      <div class="ticker" id="ticker"></div>
+    </div>
+  </div>
+</section>
+
+<main>
+<section class="band" id="view-log"><div class="wrap">
+  <div class="head">
+    <div><h2>Game log</h2><p>Every night out, newest first. Tap a night for the play-by-play.</p></div>
+    <div class="tools">
+      <input type="search" id="q" placeholder="Search songs or bars" aria-label="Search">
+      <select id="barF" aria-label="Filter by bar"></select>
+    </div>
+  </div>
+  <div class="panel">
+    <table id="log"><thead><tr><th>Date</th><th>Venue</th><th class="r hide-xs">Plays</th><th class="r">Dogs</th><th class="r hide-s">Other</th><th class="r hide-s">First up</th><th class="hide-xs"></th></tr></thead><tbody></tbody></table>
+    <div class="more"><button id="moreBtn" type="button">Load more games</button></div>
+  </div>
+</div></section>
+
+<section class="band" id="view-stats" hidden><div class="wrap">
+  <div class="head"><div><h2>Career stats</h2><p>Splits, records and the rare non-dog sighting.</p></div></div>
+  <div class="grid">
+    <div class="box wide"><h3>Records</h3><p class="sub">Worked out from every logged play</p><div class="records" id="records"></div></div>
+    <div class="box wide"><h3>Clutch time</h3><p class="sub">Plays by hour. The blue bar is peak hour.</p><div class="hist" id="hours"></div></div>
+    <div class="box"><h3>Song leaderboard</h3><p class="sub">All time</p><table class="lb"><tbody id="songs"></tbody></table></div>
+    <div class="box"><h3>Venue splits</h3><p class="sub">Dog rate by bar</p><table><thead><tr><th>Bar</th><th class="r">Nights</th><th class="r">Plays</th><th class="r">Dog %</th></tr></thead><tbody id="venues"></tbody></table></div>
+    <div class="box wide"><h3>Day-of-week splits</h3><p class="sub">Plays by night of the week</p><div class="hist" id="days" style="height:170px"></div></div>
+  </div>
+</div></section>
+</main>
+
+<footer class="band"><div class="wrap" id="foot">Plays log themselves from an iPhone Shortcut whenever TouchTunes closes.</div></footer>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="fTitle">
+  <form id="form">
+    <h2 id="fTitle">Log a play</h2>
+    <label>Quick pick<select id="fQuick"><option value="">Something else (type it below)</option></select></label>
+    <label>Song<input id="fSong" required list="songList" autocomplete="off" value=""></label>
+    <label>Artist<input id="fArtist"></label>
+    <label>Bar<input id="fBar" required list="barList" autocomplete="off"></label>
+    <label>When<input id="fWhen" type="datetime-local" required></label>
+    <datalist id="songList"></datalist><datalist id="barList"></datalist>
+    <div class="btns"><button type="button" id="fDel" hidden style="margin-right:auto">Delete</button><button type="button" id="cancel">Cancel</button><button class="cta" type="submit" id="fSave">Save play</button></div>
+    <p class="note err" id="fErr" hidden></p>
+    <p class="note">Leave the artist blank for a song you've logged before and it fills itself in.</p>
+  </form>
+</div>
+
+<div class="sheet" id="pinSheet" role="dialog" aria-modal="true" aria-labelledby="pinTitle">
+  <div class="pinBox">
+    <svg width="56" height="56" aria-hidden="true" style="justify-self:center"><use href="#crest"/></svg>
+    <h2 id="pinTitle">Enter PIN</h2>
+    <div class="dots" id="pinDots" aria-live="polite"></div>
+    <p class="note err" id="pinErr" hidden></p>
+    <div class="pad" id="pad"><button type="button" data-k="1">1</button><button type="button" data-k="2">2</button><button type="button" data-k="3">3</button><button type="button" data-k="4">4</button><button type="button" data-k="5">5</button><button type="button" data-k="6">6</button><button type="button" data-k="7">7</button><button type="button" data-k="8">8</button><button type="button" data-k="9">9</button><button type="button" data-k="back" aria-label="Delete digit">⌫</button><button type="button" data-k="0">0</button><button type="button" data-k="cancel" class="cancel">Cancel</button></div>
+  </div>
+</div>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id);
+const DOGS="who let the dogs out";
+const isDog=x=>String(x.song).toLowerCase().includes(DOGS);
+
+/* ---------- sample data: 90% dogs, seeded ---------- */
+let seed=401;const rnd=()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const pick=w=>{let r=rnd()*w.reduce((a,x)=>a+x[1],0);for(const x of w){if((r-=x[1])<0)return x[0]}return w[0][0]};
+const SONGS=[[["Who Let the Dogs Out","Baha Men"],90],[["Sweet Caroline","Neil Diamond"],2],[["Mr. Brightside","The Killers"],2],[["Friends in Low Places","Garth Brooks"],2],[["Hound Dog","Elvis Presley"],2],[["Africa","Toto"],1],[["Wagon Wheel","Darius Rucker"],1]];
+const BARS=[["Murphy's Tap",7],["The Rusty Nail",5],["Lucky Lou's",3],["Dew Drop Inn",2],["Shamrock Pub",2]];
+const sample=[];
+for(let d=new Date(2026,10,25);d<new Date(2027,1,25);d.setDate(d.getDate()+1)){
+  if(rnd()>[.06,.05,.08,.18,.28,.6,.55][d.getDay()])continue;
+  let bar=pick(BARS),t=new Date(d);t.setHours(20+Math.floor(rnd()*4),Math.floor(rnd()*60));
+  const n=1+Math.floor(rnd()*6),hop=n>2&&rnd()<.4?1+Math.floor(rnd()*(n-1)):-1,hop2=n>4&&rnd()<.3?n-1:-1;
+  for(let i=0;i<n;i++){
+    if(i===hop||i===hop2){let nb;do nb=pick(BARS);while(nb===bar);bar=nb;t=new Date(t.getTime()+(20+rnd()*30)*6e4)}
+    const[song,artist]=pick(SONGS);sample.push({id:"s"+sample.length,song,artist,bar,ts:t.getTime()});t=new Date(t.getTime()+(6+rnd()*40)*6e4)}
+}
+{const last=sample[sample.length-1];last.song="Who Let the Dogs Out";last.artist="Baha Men";}
+
+/* ---------- data: live API, or sample when previewing ---------- */
+let plays=[],live=false;
+// The PIN lives only in memory: reloading or reopening the site locks it again, and it auto-locks after 10 idle minutes.
+try{localStorage.removeItem("jj-key")}catch(e){}
+let memKey="",lockT=0;
+const getKey=()=>memKey;
+const setKey=k=>{memKey=k||"";clearTimeout(lockT);if(memKey)lockT=setTimeout(()=>{memKey="";refresh()},10*60e3)};
+const all=()=>(live?plays:sample.concat(plays)).slice().sort((a,b)=>a.ts-b.ts);
+const loggedIn=()=>!live||!!getKey();
+const canEdit=x=>live?!!getKey():String(x.id)[0]==="u";
+function authUI(){const li=loggedIn();$("loginBtn").hidden=li;$("addBtn").hidden=!li;$("logoutBtn").hidden=!(li&&live)}
+async function api(method,path,body){
+  const r=await fetch(path,{method,headers:{"Content-Type":"application/json","Authorization":"Bearer "+getKey()},body:body?JSON.stringify(body):undefined});
+  if(r.status===401){setKey("");authUI();throw new Error("key")}
+  if(r.status===429)throw new Error("slow");
+  if(!r.ok)throw new Error("fail");return r.json();
+}
+async function load(){
+  try{const r=await fetch("/api/plays",{cache:"no-store"});if(!r.ok)throw 0;const d=await r.json();if(!Array.isArray(d))throw 0;plays=d;live=true}catch(e){live=false}
+  $("mode").textContent=live?"Live":"Preview · sample data";
+  if(!live)$("foot").textContent="Sample data, made up for this preview. The live site shows real plays as they happen.";
+  refresh();route();
+}
+
+/* ---------- helpers ---------- */
+const DAYS=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+const fTime=ts=>new Date(ts).toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"});
+const fDate=d=>new Date(d).toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"});
+const nightOf=ts=>{const d=new Date(ts-5*36e5);d.setHours(0,0,0,0);return+d};
+const count=(arr,key)=>{const m=new Map();arr.forEach(x=>{const k=key(x);m.set(k,(m.get(k)||0)+1)});return[...m].sort((a,b)=>b[1]-a[1])};
+const hourLabel=h=>(h%12||12)+(h<12?"a":"p");
+const pct=(a,b)=>b?Math.round(a/b*100):0;
+// bars in the order he visited them that night
+const stops=n=>{const s=[];n.forEach(x=>{if(s[s.length-1]!==x.bar)s.push(x.bar)});return s};
+const uniqBars=n=>[...new Set(n.map(x=>x.bar))];
+function games(p){const g=new Map();p.forEach(x=>{const k=nightOf(x.ts);if(!g.has(k))g.set(k,[]);g.get(k).push(x)});return g}
+
+/* ---------- hero ---------- */
+function hero(){
+  const p=all(),dogs=p.filter(isDog).length,g=games(p);
+  const home=count(p,x=>x.bar)[0];$("home").textContent=home?home[0]:"–";
+  $("tiles").innerHTML=[[p.length,"Songs played"],[dogs,"Dogs released"],[pct(dogs,p.length)+"%","Dog rate"],[g.size,"Nights out"]].map(([b,s])=>`<div class="tile"><b>${esc(b)}</b><span>${s}</span></div>`).join("");
+  $("meter").innerHTML=`<div class="bar"><i style="width:${pct(dogs,p.length)}%"></i><s style="width:${100-pct(dogs,p.length)}%"></s></div><div class="key"><span>Who Let the Dogs Out · ${dogs}</span><span>Everything else · ${p.length-dogs}</span></div>`;
+  const keys=[...g.keys()].sort((a,b)=>b-a);
+  if(keys.length){const last=g.get(keys[0]),d=last.filter(isDog).length,bars=stops(last).join(" → ");
+    $("ticker").textContent=`Last game, ${fDate(keys[0])} at ${bars}: ${last.length} play${last.length>1?"s":""}, ${d} dog${d!==1?"s":""} released.${d===last.length?" Perfect night.":""}`}
+  else $("ticker").textContent="Season opener coming soon.";
+}
+
+/* ---------- game log ---------- */
+let shown=15;const open=new Set();
+function gameLog(){
+  const q=$("q").value.trim().toLowerCase(),bf=$("barF").value;
+  const p=all().filter(x=>(!bf||x.bar===bf)&&(!q||(x.song+" "+x.artist+" "+x.bar).toLowerCase().includes(q)));
+  const g=games(p);let keys=[...g.keys()].sort((a,b)=>b-a);
+  $("moreBtn").hidden=keys.length<=shown;keys=keys.slice(0,shown);
+  const tb=$("log").tBodies[0];
+  if(!keys.length){tb.innerHTML=`<tr><td colspan="7" class="empty">No games match that search.</td></tr>`;return}
+  tb.innerHTML=keys.map(k=>{
+    const n=g.get(k),d=n.filter(isDog).length,isOpen=open.has(k);
+    const st=stops(n),crawl=uniqBars(n).length>1;
+    const venue=crawl?`<span class="route">${st.map(esc).join('<span class="arr"> → </span>')}</span><span class="crawl">Bar crawl · ${uniqBars(n).length} bars</span>`:esc(st[0]);
+    let prev=null;
+    const pbp=n.map(x=>{const head=x.bar!==prev?`<li class="stop"><svg aria-hidden="true"><use href="#paw" fill="currentColor"/></svg>${esc(x.bar)}</li>`:"";prev=x.bar;
+      return head+`<li><span class="t">${esc(fTime(x.ts))}</span><span>Joey played <b>${esc(x.song)}</b>${x.artist?` <span class="by">by ${esc(x.artist)}</span>`:""}</span>${canEdit(x)?`<button class="edit" type="button" data-id="${esc(x.id)}">Edit</button>`:"<span></span>"}</li>`}).join("");
+    return `<tr class="game${isOpen?" open":""}" data-k="${k}" tabindex="0" aria-expanded="${isOpen}"><td><b>${esc(fDate(k))}</b></td><td>${venue}</td><td class="r hide-xs">${n.length}</td><td class="r dogs">${d}<span class="of">/${n.length}</span>${d===n.length&&n.length>2?'<span class="perfect">Perfect</span>':""}</td><td class="r hide-s">${n.length-d}</td><td class="r hide-s">${esc(fTime(n[0].ts))}</td><td class="r hide-xs"><span class="chev">›</span></td></tr>`+
+    (isOpen?`<tr class="pbp"><td colspan="7"><ol>${pbp}</ol></td></tr>`:"");
+  }).join("");
+}
+function fillFilters(){
+  const p=all(),cur=$("barF").value,bars=count(p,x=>x.bar).map(x=>x[0]);
+  $("barF").innerHTML=`<option value="">All venues</option>`+bars.map(b=>`<option${b===cur?" selected":""}>${esc(b)}</option>`).join("");
+  $("barList").innerHTML=bars.map(b=>`<option value="${esc(b)}">`).join("");
+  $("songList").innerHTML=count(p,x=>x.song).map(s=>`<option value="${esc(s[0])}">`).join("");
+}
+
+/* ---------- stats ---------- */
+function hist(el,data){
+  const max=Math.max(1,...data.map(d=>d[1])),top=data.reduce((a,b)=>b[1]>a[1]?b:a,data[0]);
+  el.style.setProperty("--n",data.length);
+  el.innerHTML=data.map(d=>`<div class="col${d===top&&d[1]?" top":""}"><s>${d[1]||""}</s><i style="height:${d[1]/max*100}%"></i><em>${esc(d[0])}</em></div>`).join("");
+}
+function stats(){
+  const p=all();if(!p.length)return;
+  const g=games(p),keys=[...g.keys()].sort((a,b)=>a-b);
+  // streaks of consecutive dog plays
+  let best=0,run=0;p.forEach(x=>{run=isDog(x)?run+1:0;best=Math.max(best,run)});
+  let cur=0;for(let i=p.length-1;i>=0&&isDog(p[i]);i--)cur++;
+  const bigNight=keys.reduce((a,k)=>g.get(k).filter(isDog).length>g.get(a).filter(isDog).length?k:a,keys[0]);
+  const perfect=keys.filter(k=>g.get(k).every(isDog)).length;
+  const others=p.filter(x=>!isDog(x)),lastOther=others[others.length-1];
+  const latest=p.reduce((a,x)=>{const d=new Date(x.ts),m=((d.getHours()+19)%24)*60+d.getMinutes();return m>a[0]?[m,x]:a},[-1,null])[1];
+  const paw=`<svg aria-hidden="true"><use href="#paw" fill="currentColor"/></svg>`;
+  const crawls=keys.filter(k=>uniqBars(g.get(k)).length>1);
+  const bigCrawl=keys.reduce((a,k)=>uniqBars(g.get(k)).length>uniqBars(g.get(a)).length?k:a,keys[0]);
+  const bigCrawlN=uniqBars(g.get(bigCrawl)).length;
+  $("records").innerHTML=[
+    [cur,"Current dog streak","Straight plays of Who Let the Dogs Out"],
+    [best,"Longest dog streak","Career record, in a row"],
+    [g.get(bigNight).filter(isDog).length,"Most dogs in one night",fDate(bigNight)],
+    [perfect,"Perfect nights","Nothing but dogs, start to finish"],
+    [latest?fTime(latest.ts):"–","Latest play",latest?`${latest.song} at ${latest.bar}`:""],
+    [others.length,"Non-dog sightings",lastOther?`Last: ${lastOther.song}, ${fDate(lastOther.ts)}`:"None. Ever."],
+    [crawls.length,"Bar crawls","Nights with dogs released at 2+ bars"],
+    [bigCrawlN,"Most bars in one night",bigCrawlN>1?`${fDate(bigCrawl)}: ${stops(g.get(bigCrawl)).join(" → ")}`:"Loyal to one bar so far"]
+  ].map(([b,s,sm])=>`<div class="rec">${paw}<b>${esc(b)}</b><span>${esc(s)}</span><small>${esc(sm)}</small></div>`).join("");
+  const byH=new Map();p.forEach(x=>{const h=new Date(x.ts).getHours();byH.set(h,(byH.get(h)||0)+1)});
+  hist($("hours"),[18,19,20,21,22,23,0,1,2,3].map(h=>[hourLabel(h),byH.get(h)||0]));
+  const byD=[0,0,0,0,0,0,0];p.forEach(x=>byD[new Date(nightOf(x.ts)).getDay()]++);
+  hist($("days"),[1,2,3,4,5,6,0].map(i=>[DAYS[i],byD[i]]));
+  const songs=count(p,x=>x.song).slice(0,8),max=songs[0][1];
+  $("songs").innerHTML=songs.map(([s,n],i)=>`<tr><td>${i+1}</td><td>${esc(s)}<div class="split"><i style="width:${n/max*100}%"></i></div></td><td class="r">${n}</td></tr>`).join("");
+  $("venues").innerHTML=count(p,x=>x.bar).map(([b,n])=>{const bp=p.filter(x=>x.bar===b),nights=new Set(bp.map(x=>nightOf(x.ts))).size;return`<tr><td>${esc(b)}</td><td class="r">${nights}</td><td class="r">${n}</td><td class="r dogs">${pct(bp.filter(isDog).length,n)}%</td></tr>`}).join("");
+}
+
+/* ---------- routing ---------- */
+function route(){
+  const v=location.hash==="#stats"?"stats":"log";
+  $("view-log").hidden=v!=="log";$("view-stats").hidden=v!=="stats";
+  $("nav-log").removeAttribute("aria-current");$("nav-stats").removeAttribute("aria-current");$("nav-"+v).setAttribute("aria-current","page");
+  if(v==="stats")stats();
+}
+function refresh(){authUI();hero();fillFilters();gameLog();if(location.hash==="#stats")stats()}
+
+/* ---------- form ---------- */
+const sheet=$("sheet"),pad=n=>String(n).padStart(2,"0");
+const local=ts=>{const d=new Date(ts);return`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`};
+let editing=null;
+function openForm(x){
+  editing=x||null;$("form").reset();$("fErr").hidden=true;
+  $("fTitle").textContent=x?"Edit play":"Log a play";$("fSave").textContent=x?"Save changes":"Save play";$("fDel").hidden=!x;
+
+  if(x){$("fSong").value=x.song;$("fArtist").value=x.artist}else{$("fQuick").value="0";applyQuick()}syncQuick();$("fBar").value=x?x.bar:"";$("fWhen").value=local(x?x.ts:Date.now());
+  sheet.classList.add("on");(x?$("fSong"):$("fBar")).focus();
+}
+const fail=e=>{$("fErr").hidden=false;$("fErr").textContent=e.message==="key"?"Your PIN timed out. Tap Save again.":e.message==="slow"?"Too many wrong tries. Wait 15 minutes and try again.":"Couldn't save. Check your connection and try again.";};
+/* PIN screen: shows before the form opens. Change PIN_LENGTH if your PIN isn't 4 digits. */
+const PIN_LENGTH=4,pinSheet=$("pinSheet");
+let pin="",afterPin=null,checking=false;
+const drawPin=()=>{$("pinDots").innerHTML=Array.from({length:PIN_LENGTH},(_,i)=>`<i class="${i<pin.length?"on":""}"></i>`).join("")};
+function unlockThen(fn){if(!live||getKey())return fn();afterPin=fn;pin="";$("pinErr").hidden=true;drawPin();pinSheet.classList.add("on")}
+const closePin=()=>{pinSheet.classList.remove("on");afterPin=null;pin=""};
+async function tryPin(){
+  checking=true;setKey(pin);
+  try{await api("POST","/api/check",{});const f=afterPin;pinSheet.classList.remove("on");afterPin=null;pin="";f&&f()}
+  catch(e){setKey("");pin="";drawPin();$("pinErr").hidden=false;
+    $("pinErr").textContent=e.message==="slow"?"Too many wrong tries. Wait 15 minutes.":e.message==="key"?"Wrong PIN. Try again.":"Couldn't check your PIN. Check your connection.";
+    const bx=pinSheet.querySelector(".pinBox");bx.classList.remove("shake");void bx.offsetWidth;bx.classList.add("shake")}
+  finally{checking=false}
+}
+function pressPin(k){
+  if(checking)return;
+  if(k==="cancel")return closePin();
+  if(k==="back")pin=pin.slice(0,-1);else if(pin.length<PIN_LENGTH)pin+=k;
+  $("pinErr").hidden=true;drawPin();
+  if(pin.length===PIN_LENGTH)tryPin();
+}
+$("pad").addEventListener("click",e=>{const b=e.target.closest("button");if(b)pressPin(b.dataset.k)});
+pinSheet.addEventListener("click",e=>{if(e.target===pinSheet)closePin()});
+document.addEventListener("keydown",e=>{if(!pinSheet.classList.contains("on"))return;
+  if(/^[0-9]$/.test(e.key))pressPin(e.key);else if(e.key==="Backspace")pressPin("back");else if(e.key==="Escape")closePin()});
+$("addBtn").addEventListener("click",()=>unlockThen(()=>openForm()));
+$("loginBtn").addEventListener("click",()=>unlockThen(()=>refresh()));
+$("logoutBtn").addEventListener("click",()=>{setKey("");refresh()});
+$("cancel").addEventListener("click",()=>sheet.classList.remove("on"));
+sheet.addEventListener("click",e=>{if(e.target===sheet)sheet.classList.remove("on")});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")sheet.classList.remove("on")});
+/* favorites for the quick pick */
+const FAVS=[["Who Let The Dogs Out","Baha Men"],["Who Let The Dogs Out (Barking Bad Mix)","Baha Men"],["Who Let The Dogs Out","Daniel Desnoyers"],["Who Let The Dogs Out?","Chuck Smooth"],["Who Let The Dogs Out? (Bounce Remix)","Chuck Smooth"],["Who Let The Dogs Out? (Club/House Remix)","Chuck Smooth"],["Who Let The Dogs Out? (Hip Hop/Soul Remix)","Chuck Smooth"]];
+$("fQuick").insertAdjacentHTML("beforeend",FAVS.map(([s,a],i)=>`<option value="${i}">${esc(s)} - ${esc(a)}</option>`).join(""));
+function applyQuick(){const f=FAVS[$("fQuick").value];if(f){$("fSong").value=f[0];$("fArtist").value=f[1]}else{$("fSong").value="";$("fArtist").value="";$("fSong").focus()}}
+function syncQuick(){const s=$("fSong").value.trim().toLowerCase(),a=$("fArtist").value.trim().toLowerCase();const i=FAVS.findIndex(f=>f[0].toLowerCase()===s&&f[1].toLowerCase()===a);$("fQuick").value=i<0?"":String(i)}
+$("fQuick").addEventListener("change",applyQuick);
+["fSong","fArtist"].forEach(id=>$(id).addEventListener("input",syncQuick));
+$("fSong").addEventListener("change",()=>{const m=all().find(x=>x.song.toLowerCase()===$("fSong").value.trim().toLowerCase());if(m&&!$("fArtist").value)$("fArtist").value=m.artist});
+$("fDel").addEventListener("click",async()=>{
+  if(!editing)return;
+  if(live&&!getKey())return unlockThen(()=>$("fDel").click());
+  try{if(live)await api("DELETE","/api/plays/"+encodeURIComponent(editing.id))}catch(e){return fail(e)}
+  plays=plays.filter(x=>x.id!==editing.id);sheet.classList.remove("on");refresh();
+});
+$("form").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const ts=new Date($("fWhen").value).getTime();if(isNaN(ts))return;
+  let song=$("fSong").value.trim(),artist=$("fArtist").value.trim();
+  if(!artist){const m=all().find(x=>x.song.toLowerCase()===song.toLowerCase());if(m)artist=m.artist}
+  const rec={song,artist,bar:$("fBar").value.trim(),ts};
+  if(live&&!getKey())return unlockThen(()=>$("form").requestSubmit());
+  let saved={id:editing?editing.id:"u"+Date.now(),...rec};
+  try{if(live)saved=editing?await api("PATCH","/api/plays/"+encodeURIComponent(editing.id),rec):await api("POST","/api/plays",rec)}catch(err){return fail(err)}
+  plays=plays.filter(x=>x.id!==saved.id).concat(saved);
+  open.add(nightOf(saved.ts));sheet.classList.remove("on");refresh();
+});
+
+/* ---------- log interactions ---------- */
+const toggle=row=>{const k=+row.dataset.k;open.has(k)?open.delete(k):open.add(k);gameLog()};
+$("log").addEventListener("click",e=>{
+  const b=e.target.closest(".edit");
+  if(b){const x=all().find(p=>String(p.id)===b.dataset.id);if(x)unlockThen(()=>openForm(x));return}
+  const row=e.target.closest("tr.game");if(row)toggle(row);
+});
+$("log").addEventListener("keydown",e=>{const row=e.target.closest("tr.game");if(row&&(e.key==="Enter"||e.key===" ")){e.preventDefault();toggle(row);setTimeout(()=>{const r=document.querySelector(`tr.game[data-k="${row.dataset.k}"]`);if(r)r.focus()})}});
+["q","barF"].forEach(id=>$(id).addEventListener("input",()=>{shown=15;gameLog()}));
+$("moreBtn").addEventListener("click",()=>{shown+=15;gameLog()});
+window.addEventListener("hashchange",route);
+
+/* open the most recent game by default */
+load().then(()=>{const k=[...games(all()).keys()].sort((a,b)=>b-a)[0];if(k!==undefined&&!open.size){open.add(k);gameLog()}});
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+{
+  // Cloudflare deploys this automatically on every push to main.
+  "name": "jukebox",
+  "main": "src/index.js",
+  "compatibility_date": "2026-11-01",
+  "rules": [{ "type": "Text", "globs": ["**/*.html"], "fallthrough": true }],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "jukebox",
+      "database_id": "315681aa-5fd1-4e1a-9842-48ea81775ff5"
+    }
+  ],
+  "routes": [
+    { "pattern": "wholetthedogsoutwhowhowho.com", "custom_domain": true },
+    { "pattern": "www.wholetthedogsoutwhowhowho.com", "custom_domain": true }
+  ],
+  "observability": { "enabled": true }
+}
