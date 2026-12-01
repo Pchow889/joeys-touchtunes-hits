@@ -75,6 +75,9 @@ export default {
     const db = env.DB;
     await init(db);
 
+    // Public: which build is live (bump when deploying, handy for checking GitHub deploys)
+    if (path === "/api/version") return json({ build: "2026-12-01.2", source: "github" });
+
     // Public: everything the site shows
     if (path === "/api/plays" && req.method === "GET") {
       const { results } = await db.prepare("SELECT * FROM plays ORDER BY ts").all();
