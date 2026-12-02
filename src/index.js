@@ -79,7 +79,7 @@ export default {
     await init(db);
 
     // Public: which build is live (bump when deploying, handy for checking GitHub deploys)
-    if (path === "/api/version") return json({ build: "2026-12-01.3-away", source: "github" });
+    if (path === "/api/version") return json({ build: "2026-12-01.4-away-fix", source: "github" });
 
     // Public: where each bar is, and the home city the globe measures from
     if (path === "/api/venues" && req.method === "GET") {
@@ -119,6 +119,11 @@ export default {
       return json({ error: "Wrong or missing site key" }, 401);
     }
 
+    let body = {};
+    if (req.method === "POST" || req.method === "PATCH" || req.method === "PUT") {
+      try { body = await req.json(); } catch { return json({ error: "Send JSON" }, 400); }
+    }
+
     // Pin a bar on the globe (or move its pin)
     if (path === "/api/venues" && req.method === "PUT") {
       const name = clean(body.name), lat = num(body.lat), lng = num(body.lng);
@@ -139,11 +144,6 @@ export default {
 
     // The site's PIN screen calls this to check the PIN before opening the form
     if (path === "/api/check" && req.method === "POST") return json({ ok: true });
-
-    let body = {};
-    if (req.method === "POST" || req.method === "PATCH" || req.method === "PUT") {
-      try { body = await req.json(); } catch { return json({ error: "Send JSON" }, 400); }
-    }
 
     if (path === "/api/plays" && req.method === "POST") {
       let [song, artist] = split(clean(body.song), clean(body.artist));
