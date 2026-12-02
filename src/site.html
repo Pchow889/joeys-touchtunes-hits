@@ -161,6 +161,58 @@ footer{color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
 @media(max-width:760px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.grid{grid-template-columns:minmax(0,1fr)}.records{grid-template-columns:minmax(0,1fr)}.hide-s{display:none}}
 @media(max-width:520px){header .wrap{gap:8px}nav a{padding:0 9px}.logout,.cta{padding:8px 10px}.hide-xs{display:none}.of{display:inline}.crawl{font-size:12px}.perfect{display:block;margin:4px 0 0;width:max-content;margin-left:auto}.card{grid-template-columns:minmax(0,1fr)}.mug{grid-row:auto;aspect-ratio:5/4}.pbp li{grid-template-columns:62px minmax(0,1fr)}.pbp li .edit{grid-column:2;justify-self:start}table{font-size:16px}td,th{padding:10px 8px}.hist{gap:3px}.col em{font-size:12px}}
 @media(prefers-reduced-motion:no-preference){.tile b{animation:up .7s cubic-bezier(.2,.8,.2,1) both}@keyframes up{from{transform:translateY(12px);opacity:0}}}
+/* away games */
+.show-xs{display:none}
+.awayGrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px;align-items:start}
+.stage{position:relative;height:min(600px,70vh);min-height:380px;border-radius:18px;overflow:hidden;background:radial-gradient(circle at 50% 45%,#16307f 0,#0b1640 55%,#070e2a 100%);border:1px solid #25336a}
+#globe{position:absolute;inset:0}#globe canvas{display:block}
+.gload{position:absolute;inset:0;display:grid;place-items:center;color:#a9b4d6;font:600 18px "Barlow Condensed",sans-serif;text-align:center;padding:20px}
+.ctl{position:absolute;left:12px;top:12px;display:flex;gap:6px}
+.ctl button{min-height:40px;padding:0 12px;border-radius:10px;border:1px solid #25336a;background:#0a1438cc;color:#eef2ff;font:600 15px "Barlow Condensed",sans-serif}
+.ctl button[aria-pressed=true]{background:var(--ball);color:var(--ballInk);border-color:var(--ball)}
+.hintG{position:absolute;left:14px;bottom:12px;font:600 14px "Barlow Condensed",sans-serif;color:#a9b4d6;pointer-events:none}
+.gtip{background:#0a1438;border:1px solid var(--ball);border-radius:10px;padding:8px 10px;font:500 14px/1.35 Barlow,sans-serif;color:#eef2ff;max-width:240px}
+.gtip b{font:700 16px "Barlow Condensed",sans-serif;color:var(--ball);display:block}
+.side{display:grid;gap:14px}
+.farCard{background:var(--ball);color:var(--ballInk);border-radius:14px;padding:16px}
+.farCard small{font:700 15px "Barlow Condensed",sans-serif;display:block}
+.farCard b{display:block;font:400 clamp(36px,5vw,50px)/1 Anton,sans-serif;margin:4px 0}
+.farCard span{font-weight:600}
+.farCard button{margin-top:10px;background:var(--deep);color:#fff;border-color:var(--deep)}
+.tilesA{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.tilesA div{border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
+.tilesA b{display:block;font:400 30px/1 Anton,sans-serif;color:var(--blue);white-space:nowrap}
+:root[data-theme=dark] .tilesA b{color:var(--ball)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .tilesA b{color:var(--ball)}}
+.tilesA span{font:600 14px "Barlow Condensed",sans-serif;color:var(--muted)}
+.splitA{display:flex;height:14px;border-radius:99px;overflow:hidden;background:var(--line);margin-top:12px}
+.splitA i{background:#9fb3ee}.splitA s{background:var(--blue)}
+.keyA{display:flex;justify-content:space-between;gap:10px;font:600 15px "Barlow Condensed",sans-serif;color:var(--muted);margin-top:6px;flex-wrap:wrap}
+.todoList{display:flex;flex-wrap:wrap;gap:8px}
+.todoList button{background:var(--ball);color:var(--ballInk);border-color:var(--ball);font-family:"Barlow Condensed",sans-serif;font-size:16px}
+.vlist{list-style:none;margin:0;padding:0;display:grid}
+.vlist li{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--line);cursor:pointer}
+.vlist li:first-child{border-top:0}
+.vlist li:hover .nm,.vlist li.on .nm{color:var(--blue)}
+.vlist .fl{font-size:20px;line-height:1;text-align:center}
+.vlist .nm{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vlist .nm small{display:block;font-weight:500;color:var(--muted);font-size:14px;overflow:hidden;text-overflow:ellipsis}
+.vlist .mi{font:700 16px "Barlow Condensed",sans-serif;white-space:nowrap;text-align:right}
+.vlist .mi small{display:block;color:var(--muted);font-weight:600}
+.vlist .move{min-height:30px;padding:0 8px;font-size:13px;margin-top:2px}
+.linkBtn{background:none;border:0;padding:0;min-height:0;color:var(--blue);font-weight:700;text-decoration:underline;cursor:pointer}
+.sugg{display:grid;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--panel)}
+.sugg:empty{display:none}
+.sugg .grp{font:700 13px "Barlow Condensed",sans-serif;color:var(--muted);padding:6px 12px 2px}
+.sugg button{text-align:left;border:0;border-radius:0;border-top:1px solid var(--line);background:transparent;padding:9px 12px;min-height:44px;font-weight:600;display:block;width:100%}
+.sugg button:hover,.sugg button:focus-visible{background:light-dark(#eef2ff,#16245a)}
+.sugg small{display:block;color:var(--muted);font-weight:500;font-size:13px}
+.sugg .msg{padding:10px 12px;color:var(--muted);font-size:14px}
+.pinned{font-size:13px;color:var(--muted);font-weight:500}
+.placeBox{background:var(--panel);border-radius:16px;padding:20px;width:min(460px,100%);display:grid;gap:12px;border-top:6px solid var(--ball);max-height:100%;overflow:auto}
+.placeBox h2{font:400 26px Anton,sans-serif}
+@media(max-width:900px){.awayGrid{grid-template-columns:minmax(0,1fr)}.stage{height:440px}}
+@media(max-width:520px){.stage{height:360px;min-height:0}.show-xs{display:inline}.hintG{display:none}}
 </style>
 </head>
 <body>
@@ -283,7 +335,7 @@ footer{color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
 
 <header><div class="wrap">
   <a class="brand" href="#log"><svg width="42" height="42" aria-hidden="true"><use href="#crest"/></svg>Joey's TouchTunes Hits</a>
-  <nav><a href="#log" id="nav-log">Game log</a><a href="#stats" id="nav-stats">Stats</a></nav>
+  <nav><a href="#log" id="nav-log"><span class="hide-xs">Game log</span><span class="show-xs">Games</span></a><a href="#stats" id="nav-stats">Stats</a><a href="#away" id="nav-away">Away</a></nav>
   <button class="cta" id="loginBtn" type="button">Log in</button>
   <button class="cta" id="addBtn" type="button" hidden>+ Log<span class="hide-xs"> a play</span></button>
   <button class="logout" id="logoutBtn" type="button" hidden>Log out</button>
@@ -337,6 +389,23 @@ footer{color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
     <div class="box wide"><h3>Day-of-week splits</h3><p class="sub">Plays by night of the week</p><div class="hist" id="days" style="height:170px"></div></div>
   </div>
 </div></section>
+<section class="band" id="view-away" hidden><div class="wrap">
+  <div class="head"><div><h2>Away games</h2><p>Every bar where Joey released the dogs, and how far the song flew to get there.</p></div></div>
+  <div class="awayGrid">
+    <div class="stage">
+      <div id="globe"></div>
+      <div class="gload" id="gload">Warming up the globe…</div>
+      <div class="ctl"><button type="button" id="spin" aria-pressed="true">Auto-spin</button><button type="button" id="homeBtn">Home</button></div>
+      <div class="hintG">Drag to spin · pinch to zoom · tap a pin</div>
+    </div>
+    <div class="side">
+      <div class="farCard" id="farCard"></div>
+      <div class="box"><div class="tilesA" id="awayTiles"></div><div class="splitA" id="awaySplit"></div><div class="keyA" id="awayKey"></div></div>
+      <div class="box" id="todo" hidden><h3>Bars to pin</h3><p class="sub">Only you see this. Tap a bar to put it on the globe.</p><div class="todoList" id="todoList"></div></div>
+      <div class="box"><h3>Venues by distance</h3><p class="sub" id="homeLine"></p><ol class="vlist" id="vlist"></ol></div>
+    </div>
+  </div>
+</div></section>
 </main>
 
 <footer class="band"><div class="wrap" id="foot">Plays log themselves from an iPhone Shortcut whenever TouchTunes closes.</div></footer>
@@ -347,13 +416,24 @@ footer{color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
     <label>Quick pick<select id="fQuick"><option value="">Something else (type it below)</option></select></label>
     <label>Song<input id="fSong" required list="songList" autocomplete="off" value=""></label>
     <label>Artist<input id="fArtist"></label>
-    <label>Bar<input id="fBar" required list="barList" autocomplete="off"></label>
+    <label>Bar<input id="fBar" required autocomplete="off" placeholder="Start typing a bar name"></label>
+    <div class="sugg" id="barSugg"></div>
     <label>When<input id="fWhen" type="datetime-local" required></label>
     <datalist id="songList"></datalist><datalist id="barList"></datalist>
     <div class="btns"><button type="button" id="fDel" hidden style="margin-right:auto">Delete</button><button type="button" id="cancel">Cancel</button><button class="cta" type="submit" id="fSave">Save play</button></div>
     <p class="note err" id="fErr" hidden></p>
     <p class="note">Leave the artist blank for a song you've logged before and it fills itself in.</p>
   </form>
+</div>
+
+<div class="sheet" id="placeSheet" role="dialog" aria-modal="true" aria-labelledby="plTitle">
+  <div class="placeBox">
+    <h2 id="plTitle">Find a place</h2>
+    <input id="plQ" type="search" placeholder="Search bars, bowling alleys, cities…" autocomplete="off" aria-label="Search places">
+    <div class="sugg" id="plList"></div>
+    <p class="note">Place search by Photon, using OpenStreetMap data.</p>
+    <div class="btns"><button type="button" id="plCancel">Cancel</button></div>
+  </div>
 </div>
 
 <div class="sheet" id="pinSheet" role="dialog" aria-modal="true" aria-labelledby="pinTitle">
@@ -410,6 +490,7 @@ async function load(){
   try{const r=await fetch("/api/plays",{cache:"no-store"});if(!r.ok)throw 0;const d=await r.json();if(!Array.isArray(d))throw 0;plays=d;live=true}catch(e){live=false}
   $("mode").textContent=live?"Live":"Preview · sample data";
   if(!live)$("foot").textContent="Sample data, made up for this preview. The live site shows real plays as they happen.";
+  await loadPlaces();
   refresh();route();
 }
 
@@ -504,14 +585,142 @@ function stats(){
   $("venues").innerHTML=count(p,x=>x.bar).map(([b,n])=>{const bp=p.filter(x=>x.bar===b),nights=new Set(bp.map(x=>nightOf(x.ts))).size;return`<tr><td>${esc(b)}</td><td class="r">${nights}</td><td class="r">${n}</td><td class="r dogs">${pct(bp.filter(isDog).length,n)}%</td></tr>`}).join("");
 }
 
+/* ---------- away games: bar pins, home city, globe ---------- */
+let venues={},home=null,barPick=null;
+const vKey=s=>String(s||"").trim().toLowerCase();
+const SAMPLE_HOME={city:"Chicago, Illinois",lat:41.88,lng:-87.63,cc:"US"};
+const SAMPLE_V={"murphy's tap":{name:"Murphy's Tap",lat:41.93,lng:-87.66,city:"Chicago, Illinois, United States",cc:"US"},"the rusty nail":{name:"The Rusty Nail",lat:61.2,lng:-149.88,city:"Anchorage, Alaska, United States",cc:"US"},"lucky lou's":{name:"Lucky Lou's",lat:21.28,lng:-157.83,city:"Honolulu, Hawaii, United States",cc:"US"},"dew drop inn":{name:"Dew Drop Inn",lat:26.27,lng:127.75,city:"Ginowan, Okinawa, Japan",cc:"JP"}};
+async function loadPlaces(){
+  if(!live){venues={...SAMPLE_V};home=SAMPLE_HOME;return}
+  try{const[v,st]=await Promise.all([fetch("/api/venues",{cache:"no-store"}).then(r=>r.json()),fetch("/api/settings",{cache:"no-store"}).then(r=>r.json())]);
+    venues={};(Array.isArray(v)?v:[]).forEach(x=>venues[vKey(x.name)]=x);home=st&&st.home||null}catch(e){}
+}
+const miles=(a,b)=>{const t=x=>x*Math.PI/180,R=3958.8,h=Math.sin(t(b.lat-a.lat)/2)**2+Math.cos(t(a.lat))*Math.cos(t(b.lat))*Math.sin(t(b.lng-a.lng)/2)**2;return 2*R*Math.asin(Math.sqrt(h))};
+const flag=cc=>/^[A-Z]{2}$/.test(cc||"")?String.fromCodePoint(...[...cc].map(c=>127397+c.charCodeAt(0))):"📍";
+const fmtN=n=>Math.round(n).toLocaleString("en-US");
+const AWAY_MI=25;
+
+/* place search (Photon / OpenStreetMap) */
+let phT=0,phSeq=0;
+function placeFrom(f){const p=f.properties||{},c=(f.geometry||{}).coordinates||[];const name=p.name||[p.housenumber,p.street].filter(Boolean).join(" ")||p.city||"Unnamed place";
+  const sub=[p.city||p.town||p.village||p.district||p.county,p.state,p.country].filter((v,i,a)=>v&&v!==name&&a.indexOf(v)===i).join(", ");
+  return{name,sub,lat:+c[1],lng:+c[0],cc:String(p.countrycode||"").toUpperCase()}}
+function searchPlaces(q,cb){clearTimeout(phT);const seq=++phSeq;if(q.trim().length<3)return cb([]);
+  phT=setTimeout(async()=>{try{const r=await fetch("https://photon.komoot.io/api/?limit=6&lang=en&q="+encodeURIComponent(q));const d=await r.json();if(seq===phSeq)cb((d.features||[]).map(placeFrom).filter(x=>isFinite(x.lat)&&isFinite(x.lng)))}catch(e){if(seq===phSeq)cb(null)}},350)}
+const placeBtn=(p,i)=>`<button type="button" data-i="${i}">${flag(p.cc)} ${esc(p.name)}<small>${esc(p.sub)}</small></button>`;
+
+/* bar box in the log form: your bars first, then real places */
+let barResults=[];
+function drawBarSugg(results){
+  const q=vKey($("fBar").value);barResults=results||[];
+  const mine=q?count(all(),x=>x.bar).map(x=>x[0]).filter(b=>vKey(b).includes(q)&&vKey(b)!==q).slice(0,4):[];
+  let h="";
+  if(mine.length)h+=`<div class="grp">Your bars</div>`+mine.map(b=>`<button type="button" data-mine="${esc(b)}">${esc(b)}<small>${venues[vKey(b)]?"Pinned on the globe":"Not pinned yet"}</small></button>`).join("");
+  if(results===null)h+=`<div class="msg">Place search isn't answering. You can still type the bar name.</div>`;
+  else if(barResults.length)h+=`<div class="grp">Places (pins it on the globe)</div>`+barResults.map(placeBtn).join("");
+  if(barPick&&vKey(barPick.name)===q)h=`<div class="msg">📍 ${esc(barPick.sub||barPick.name)}: will be pinned on the globe</div>`;
+  else if(venues[q]&&!mine.length&&!barResults.length)h=`<div class="msg">📍 Already pinned: ${esc(venues[q].city||"")}</div>`;
+  $("barSugg").innerHTML=h;
+}
+$("fBar").addEventListener("input",()=>{if(barPick&&vKey(barPick.name)!==vKey($("fBar").value))barPick=null;drawBarSugg([]);const q=$("fBar").value;if(!venues[vKey(q)])searchPlaces(q,r=>drawBarSugg(r))});
+$("barSugg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.mine!==undefined){$("fBar").value=b.dataset.mine;barPick=null}else{barPick=barResults[+b.dataset.i];$("fBar").value=barPick.name}
+  drawBarSugg([]);$("fWhen").focus()});
+
+/* pin / home dialog */
+const placeSheet=$("placeSheet");let plResults=[],plPick=null;
+function openPlace(title,q,onPick){$("plTitle").textContent=title;$("plQ").value=q||"";plResults=[];plPick=onPick;$("plList").innerHTML="";placeSheet.classList.add("on");$("plQ").focus();if(q)runPl()}
+function runPl(){const q=$("plQ").value;$("plList").innerHTML=q.trim().length<3?"":`<div class="msg">Searching…</div>`;
+  searchPlaces(q,r=>{plResults=r||[];$("plList").innerHTML=r===null?`<div class="msg">Place search isn't answering. Try again in a moment.</div>`:plResults.length?plResults.map(placeBtn).join(""):(q.trim().length<3?"":`<div class="msg">No places found. Try adding the city, like "LANGES Chicago".</div>`)})}
+$("plQ").addEventListener("input",runPl);
+$("plList").addEventListener("click",async e=>{const b=e.target.closest("button");if(!b||!plPick)return;
+  try{await plPick(plResults[+b.dataset.i]);placeSheet.classList.remove("on")}catch(err){$("plList").innerHTML=`<div class="msg">${err.message==="key"?"Your PIN timed out. Log in again.":"Couldn't save that. Try again."}</div>`}});
+$("plCancel").addEventListener("click",()=>placeSheet.classList.remove("on"));
+placeSheet.addEventListener("click",e=>{if(e.target===placeSheet)placeSheet.classList.remove("on")});
+async function saveVenue(name,p){const rec={name,lat:+p.lat.toFixed(5),lng:+p.lng.toFixed(5),city:p.sub||p.name,cc:p.cc};
+  if(live)await api("PUT","/api/venues",rec);venues[vKey(name)]=rec;renderAway()}
+async function saveHome(p){let h={city:p.sub?`${p.name}, ${p.sub.split(", ").slice(-2,-1)[0]||p.sub}`:p.name,lat:Math.round(p.lat*100)/100,lng:Math.round(p.lng*100)/100,cc:p.cc};
+  if(live)h=(await api("PUT","/api/settings",{home:h})).home;home=h;renderAway()}
+const pinBar=name=>unlockThen(()=>openPlace(`Where is ${name}?`,name,p=>saveVenue(name,p)));
+const setHome=()=>unlockThen(()=>openPlace("Your home city","",saveHome));
+
+/* stats + list */
+let AW={bars:[],far:null};
+function renderAway(){
+  const g=new Map();all().forEach(x=>{const k=vKey(x.bar);if(!g.has(k))g.set(k,{name:x.bar,plays:0,dogs:0});const b=g.get(k);b.plays++;if(isDog(x))b.dogs++});
+  const bars=[...g.entries()].map(([k,b])=>{const v=venues[k];return v?{...b,lat:v.lat,lng:v.lng,city:v.city||"",cc:v.cc||"",mi:home?miles(home,v):null}:b});
+  const pinned=bars.filter(b=>b.lat!==undefined),todo=bars.filter(b=>b.lat===undefined);
+  pinned.sort((a,b)=>home?b.mi-a.mi:b.plays-a.plays);
+  const far=home&&pinned.length?pinned[0]:null;AW={bars:pinned,far};
+  const li=loggedIn();
+  $("farCard").innerHTML=far?`<small>Farthest dog released</small><b>${far.mi<1?"<1":fmtN(far.mi)} mi</b><span>${flag(far.cc)} ${esc(far.name)}${far.city?", "+esc(far.city.split(", ")[0]):""}</span>`
+    :!home?`<small>Farthest dog released</small><b>?</b><span>Set a home city to measure how far the songs flew.</span>${li?`<br><button type="button" id="farHome">Set home city</button>`:""}`
+    :`<small>Farthest dog released</small><b>0 mi</b><span>No bars pinned yet.</span>`;
+  const away=home?pinned.filter(b=>b.mi>AWAY_MI):[],homeB=home?pinned.filter(b=>b.mi<=AWAY_MI):[];
+  const songMi=home?pinned.reduce((s,b)=>s+b.mi*b.plays,0):0;
+  $("awayTiles").innerHTML=[[new Set(pinned.map(b=>b.cc).filter(Boolean)).size,"Countries"],[away.length,"Away venues"],[songMi>=1e6?(songMi/1e6).toFixed(1)+"M":songMi>=1e3?Math.round(songMi/1e3)+"K":fmtN(songMi),"Song miles"]].map(([b,s])=>`<div><b>${esc(b)}</b><span>${s}</span></div>`).join("");
+  const hp=homeB.reduce((s,b)=>s+b.plays,0),ap=away.reduce((s,b)=>s+b.plays,0),tot=hp+ap||1;
+  $("awaySplit").innerHTML=`<i style="width:${hp/tot*100}%"></i><s style="width:${ap/tot*100}%"></s>`;
+  $("awayKey").innerHTML=`<span>Home games (within ${AWAY_MI} mi) · ${hp}</span><span>Away games · ${ap}</span>`;
+  $("todo").hidden=!(li&&todo.length);
+  $("todoList").innerHTML=todo.map(b=>`<button type="button" data-bar="${esc(b.name)}">📍 ${esc(b.name)} <span class="pinned">· ${b.plays}</span></button>`).join("");
+  $("homeLine").innerHTML=(home?`Measured from ${esc(home.city)}`:"No home city set yet")+(li?` · <button type="button" class="linkBtn" id="homeSet">${home?"Change":"Set home city"}</button>`:"");
+  $("vlist").innerHTML=pinned.length?pinned.map((b,i)=>`<li data-i="${i}" tabindex="0"><span class="fl">${flag(b.cc)}</span><span class="nm">${esc(b.name)}<small>${esc(b.city)}</small></span><span class="mi">${b.mi===null?"":b.mi<1?"<1 mi":fmtN(b.mi)+" mi"}<small>${b.plays} play${b.plays>1?"s":""}</small>${li?`<button type="button" class="move" data-bar="${esc(b.name)}">Move pin</button>`:""}</span></li>`).join(""):`<li style="cursor:default;color:var(--muted)">No bars pinned yet.</li>`;
+  globeData();
+}
+$("todoList").addEventListener("click",e=>{const b=e.target.closest("button[data-bar]");if(b)pinBar(b.dataset.bar)});
+$("vlist").addEventListener("click",e=>{const mv=e.target.closest(".move");if(mv){e.stopPropagation();return pinBar(mv.dataset.bar)}const li=e.target.closest("li[data-i]");if(li)focusBar(AW.bars[+li.dataset.i])});
+$("vlist").addEventListener("keydown",e=>{const li=e.target.closest("li[data-i]");if(li&&(e.key==="Enter"||e.key===" ")){e.preventDefault();focusBar(AW.bars[+li.dataset.i])}});
+document.addEventListener("click",e=>{if(e.target.id==="homeSet"||e.target.id==="farHome")setHome()});
+
+/* the globe (globe.gl, loaded the first time the tab opens) */
+let G=null,gLoading=false;
+function ensureGlobe(){if(G||gLoading)return;gLoading=true;const sc=document.createElement("script");sc.src="https://cdn.jsdelivr.net/npm/globe.gl@2";sc.onload=initGlobe;sc.onerror=()=>{$("gload").textContent="Couldn't load the globe. Check your connection and reload.";gLoading=false};document.head.appendChild(sc)}
+function initGlobe(){
+  const el=$("globe");
+  try{G=Globe()(el).backgroundColor("rgba(0,0,0,0)").showAtmosphere(true).atmosphereColor("#5b86ff").atmosphereAltitude(0.18).width(el.clientWidth).height(el.clientHeight)}catch(e){$("gload").textContent="This browser can't draw the globe.";return}
+  const m=G.globeMaterial();m.color.set("#0e2266");if(m.emissive)m.emissive.set("#0a1a55");m.shininess=8;
+  G.pointLat("lat").pointLng("lng").pointResolution(16)
+   .pointColor(d=>d.home?"#ffffff":d===AW.far?"#ff6a55":"#d4ef36")
+   .pointAltitude(d=>d.home?0.02:0.02+Math.min(d.plays,40)/40*0.22).pointRadius(d=>d.home?0.55:0.45)
+   .pointLabel(d=>d.home?`<div class="gtip"><b>Home</b>${esc(d.city)}</div>`:`<div class="gtip"><b>${flag(d.cc)} ${esc(d.name)}</b>${esc(d.city)}<br>${d.plays} play${d.plays>1?"s":""} · ${d.dogs} dog${d.dogs!==1?"s":""}${d.mi!==null&&d.mi!==undefined?`<br>${d.mi<1?"Under a mile":fmtN(d.mi)+" miles"} from home`:""}</div>`)
+   .onPointClick(d=>focusBar(d));
+  G.arcColor(d=>d.far?["rgba(255,255,255,.7)","#ff6a55"]:["rgba(255,255,255,.6)","#d4ef36"]).arcStroke(d=>d.far?0.9:0.55).arcAltitudeAutoScale(0.45)
+   .arcDashLength(0.45).arcDashGap(0.25).arcDashInitialGap(()=>Math.random()).arcDashAnimateTime(2600);
+  G.ringColor(()=>t=>`rgba(255,255,255,${1-t})`).ringMaxRadius(4).ringPropagationSpeed(2).ringRepeatPeriod(1400);
+  G.labelLat("lat").labelLng("lng").labelText("name").labelSize(0.9).labelDotRadius(0).labelColor(()=>"rgba(238,242,255,.9)").labelResolution(2).labelAltitude(d=>0.03+Math.min(d.plays,40)/40*0.22);
+  const c=G.controls();c.autoRotate=true;c.autoRotateSpeed=0.6;c.enableDamping=true;
+  const start=home||AW.bars[0];G.pointOfView({lat:start?Math.max(-50,Math.min(55,start.lat-10)):30,lng:start?start.lng+25:-60,altitude:2.3},0);
+  const gro=new ResizeObserver(()=>{if(el.clientWidth)G.width(el.clientWidth).height(el.clientHeight)});gro.observe(el);
+  globeData();$("gload").hidden=true;
+  import("https://cdn.jsdelivr.net/npm/@amcharts/amcharts5-geodata@5/worldLow.js/+esm").then(mod=>{const f=(mod.default||mod).features.filter(x=>x.id!=="AQ");
+    G.hexPolygonsData(f).hexPolygonResolution(3).hexPolygonMargin(0.35).hexPolygonUseDots(true).hexPolygonColor(()=>"rgba(212,239,54,.55)")}).catch(()=>{});
+}
+function globeData(){
+  if(!G)return;
+  const bars=AW.bars,pins=home?[{...home,home:true,plays:0}].concat(bars):bars;
+  G.pointsData(pins);
+  G.arcsData(home?bars.filter(b=>b.mi>AWAY_MI).map(b=>({startLat:home.lat,startLng:home.lng,endLat:b.lat,endLng:b.lng,far:b===AW.far})):[]);
+  G.ringsData(home?[home]:[]).ringLat("lat").ringLng("lng");
+  G.labelsData(home?bars.filter(b=>b.mi>AWAY_MI):bars);
+}
+function focusBar(d){
+  document.querySelectorAll("#vlist li").forEach(li=>li.classList.toggle("on",AW.bars[+li.dataset.i]===d));
+  if(!G||!d)return;G.controls().autoRotate=false;$("spin").setAttribute("aria-pressed","false");
+  G.pointOfView({lat:d.lat,lng:d.lng,altitude:d.home?1.6:1.25},1200);
+  if(matchMedia("(max-width:900px)").matches)$("globe").scrollIntoView({behavior:"smooth",block:"center"});
+}
+$("spin").addEventListener("click",e=>{if(!G)return;const c=G.controls();c.autoRotate=!c.autoRotate;e.currentTarget.setAttribute("aria-pressed",String(c.autoRotate))});
+$("homeBtn").addEventListener("click",()=>{if(home)focusBar({...home,home:true})});
+
 /* ---------- routing ---------- */
 function route(){
-  const v=location.hash==="#stats"?"stats":"log";
-  $("view-log").hidden=v!=="log";$("view-stats").hidden=v!=="stats";
-  $("nav-log").removeAttribute("aria-current");$("nav-stats").removeAttribute("aria-current");$("nav-"+v).setAttribute("aria-current","page");
+  const v=location.hash==="#stats"?"stats":location.hash==="#away"?"away":"log";
+  ["log","stats","away"].forEach(k=>{$("view-"+k).hidden=v!==k;$("nav-"+k).removeAttribute("aria-current")});$("nav-"+v).setAttribute("aria-current","page");
   if(v==="stats")stats();
+  if(v==="away"){renderAway();ensureGlobe()}
 }
-function refresh(){authUI();hero();fillFilters();gameLog();if(location.hash==="#stats")stats()}
+function refresh(){authUI();hero();fillFilters();gameLog();if(location.hash==="#stats")stats();if(location.hash==="#away")renderAway()}
 
 /* ---------- form ---------- */
 const sheet=$("sheet"),pad=n=>String(n).padStart(2,"0");
@@ -521,7 +730,7 @@ function openForm(x){
   editing=x||null;$("form").reset();$("fErr").hidden=true;
   $("fTitle").textContent=x?"Edit play":"Log a play";$("fSave").textContent=x?"Save changes":"Save play";$("fDel").hidden=!x;
 
-  if(x){$("fSong").value=x.song;$("fArtist").value=x.artist}else{$("fQuick").value="0";applyQuick()}syncQuick();$("fBar").value=x?x.bar:"";$("fWhen").value=local(x?x.ts:Date.now());
+  if(x){$("fSong").value=x.song;$("fArtist").value=x.artist}else{$("fQuick").value="0";applyQuick()}syncQuick();$("fBar").value=x?x.bar:"";barPick=null;$("barSugg").innerHTML="";$("fWhen").value=local(x?x.ts:Date.now());
   sheet.classList.add("on");(x?$("fSong"):$("fBar")).focus();
 }
 const fail=e=>{$("fErr").hidden=false;$("fErr").textContent=e.message==="key"?"Your PIN timed out. Tap Save again.":e.message==="slow"?"Too many wrong tries. Wait 15 minutes and try again.":"Couldn't save. Check your connection and try again.";};
@@ -579,6 +788,7 @@ $("form").addEventListener("submit",async e=>{
   if(live&&!getKey())return unlockThen(()=>$("form").requestSubmit());
   let saved={id:editing?editing.id:"u"+Date.now(),...rec};
   try{if(live)saved=editing?await api("PATCH","/api/plays/"+encodeURIComponent(editing.id),rec):await api("POST","/api/plays",rec)}catch(err){return fail(err)}
+  if(barPick&&vKey(barPick.name)===vKey(rec.bar)){try{await saveVenue(rec.bar,barPick)}catch(e){}}barPick=null;
   plays=plays.filter(x=>x.id!==saved.id).concat(saved);
   open.add(nightOf(saved.ts));sheet.classList.remove("on");refresh();
 });

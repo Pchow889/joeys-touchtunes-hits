@@ -28,6 +28,9 @@ async function init(db) {
     song TEXT NOT NULL, artist TEXT, bar TEXT,
     ts INTEGER NOT NULL, lat REAL, lng REAL)`).run();
   await db.prepare("CREATE TABLE IF NOT EXISTS fails (ip TEXT, ts INTEGER)").run();
+  // One pin per bar (matched case-insensitively) and a small key/value store for the home city
+  await db.prepare("CREATE TABLE IF NOT EXISTS venues (name TEXT PRIMARY KEY COLLATE NOCASE, lat REAL NOT NULL, lng REAL NOT NULL, city TEXT, cc TEXT)").run();
+  await db.prepare("CREATE TABLE IF NOT EXISTS settings (k TEXT PRIMARY KEY, v TEXT)").run();
   ready = true;
 }
 
@@ -76,7 +79,18 @@ export default {
     await init(db);
 
     // Public: which build is live (bump when deploying, handy for checking GitHub deploys)
-    if (path === "/api/version") return json({ build: "2026-12-01.2", source: "github" });
+    if (path === "/api/version") return json({ build: "2026-12-01.3-away", source: "github" });
+
+    // Public: where each bar is, and the home city the globe measures from
+    if (path === "/api/venues" && req.method === "GET") {
+      const { results } = await db.prepare("SELECT name, lat, lng, city, cc FROM venues").all();
+      return json(results);
+    }
+    if (path === "/api/settings" && req.method === "GET") {
+      const r = await db.prepare("SELECT v FROM settings WHERE k='home'").first();
+      let home = null; try { home = r ? JSON.parse(r.v) : null; } catch {}
+      return json({ home });
+    }
 
     // Public: everything the site shows
     if (path === "/api/plays" && req.method === "GET") {
@@ -105,11 +119,29 @@ export default {
       return json({ error: "Wrong or missing site key" }, 401);
     }
 
+    // Pin a bar on the globe (or move its pin)
+    if (path === "/api/venues" && req.method === "PUT") {
+      const name = clean(body.name), lat = num(body.lat), lng = num(body.lng);
+      if (!name || lat === null || lng === null || Math.abs(lat) > 90 || Math.abs(lng) > 180) return json({ error: "Need a bar name and a valid location" }, 400);
+      const city = clean(body.city, 160), cc = clean(body.cc, 2).toUpperCase();
+      await db.prepare("INSERT INTO venues (name, lat, lng, city, cc) VALUES (?,?,?,?,?) ON CONFLICT(name) DO UPDATE SET lat=excluded.lat, lng=excluded.lng, city=excluded.city, cc=excluded.cc")
+        .bind(name, lat, lng, city, cc).run();
+      return json({ name, lat, lng, city, cc });
+    }
+    // Set the home city (kept to roughly city level by the site)
+    if (path === "/api/settings" && req.method === "PUT") {
+      const h = body.home || {}, lat = num(h.lat), lng = num(h.lng);
+      if (lat === null || lng === null || Math.abs(lat) > 90 || Math.abs(lng) > 180) return json({ error: "Need a valid home location" }, 400);
+      const home = { city: clean(h.city, 160), lat: Math.round(lat * 100) / 100, lng: Math.round(lng * 100) / 100, cc: clean(h.cc, 2).toUpperCase() };
+      await db.prepare("INSERT INTO settings (k, v) VALUES ('home', ?) ON CONFLICT(k) DO UPDATE SET v=excluded.v").bind(JSON.stringify(home)).run();
+      return json({ home });
+    }
+
     // The site's PIN screen calls this to check the PIN before opening the form
     if (path === "/api/check" && req.method === "POST") return json({ ok: true });
 
     let body = {};
-    if (req.method === "POST" || req.method === "PATCH") {
+    if (req.method === "POST" || req.method === "PATCH" || req.method === "PUT") {
       try { body = await req.json(); } catch { return json({ error: "Send JSON" }, 400); }
     }
 
